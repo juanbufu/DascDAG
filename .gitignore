@@ -1,0 +1,31 @@
+# Local configuration, credentials and data that must not be committed
+configs/hosts.json
+dataset/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# Generated output
+outputs/
+exp/
+dascdag_results/
+__pycache__/
+*.pyc
+*.log
+*.out
+*.exe
+.venv/
+*.zip
+
+# LaTeX build files
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store

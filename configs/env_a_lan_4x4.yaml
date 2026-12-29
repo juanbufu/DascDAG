@@ -1,0 +1,104 @@
+# Environment A (unshaped LAN), 4x4, high load: archived DascDAG configuration with relative paths.
+# fixed_confirm_depth and auto_params override ghostdag_k and ghostdag_confirm_depth.
+system:
+  shard_num: 4
+  node_num: 4
+  limit: 5000
+  consensus_type: "dual_ghostdag_relay"
+  log:
+    log_dir: "./exp/"
+    log_level: "info"
+  report_mode: "local"
+  inject_mode: "local"
+consensus_node:
+  blockchain:
+    bloom_filter:
+      bitset_len: 4096
+      filter_hash_func: ["sha256", "sha512", "sha1"]
+    storage:
+      block_storage_type: "bolt"
+      trie_storage_type: "eth_level_db"
+      bolt:
+        file_path_dir: "./exp/boltdb/"
+      eth_storage:
+        is_memory_db: false
+        level_file_path_dir: "./exp/trie_db/"
+        old_state_root: ""
+  tx_pool:
+    type: "number"
+  block_interval: 2000
+  pbft_poll_ms: 500
+  block_record_dir: "./exp/block_record/"
+  dag:
+    engine_mode: "ghostdag"
+    ghostdag_k: 18
+    ghostdag_confirm_depth: 10
+    knight_window_size: 48
+    knight_max_k: 32
+    knight_confirm_alpha: 1.5
+    knight_confirm_min: 3
+    knight_confirm_max: 64
+    knight_majority_ratio: 0.9
+    ledger_batch_blocks: 1
+    hybrid_c_min: 4
+    pow_difficulty_bits: 12
+    dedup_enabled: true
+    quota_mode: "paper"
+    quota_threshold_t: 0.5
+    committee_min_size: 4
+    committee_target_size: 0
+    faulty_shard_nodes: 0
+    faulty_committee_nodes: 0
+    equivocating_committee_nodes: 0
+    block_timing: "poisson"
+    cross_via_committee: true
+    auto_params: true
+    delay_bound_ms: 1000
+    k_tolerance: 0.01
+    adversary_share: 0.25
+    finality_risk: 1e-06
+    owner_packing: false
+    owner_stale_intervals: 1
+    owner_routing: true
+    owner_route_stale_intervals: 3
+    owner_routing_min_nodes: 8
+    fixed_confirm_depth: 5
+    epoch_intervals: 5
+    regular_root_entry_limit: 20000
+    compact_cross_report: true
+    compress_tx_forward: true
+    committee_liveness_fix: true
+    outbox_bulk_split: true
+    optimize_tx_resp: true
+    cross_traffic_diagnostics: false
+    poisson_seed: 20261221
+supervisor:
+  tx_number: 600000
+  tx_injection_speed: 20000
+  result_output_dir: "./exp/results/"
+  epoch_duration: 50.0
+  tx_source:
+    tx_source_type: "csv_source"
+    tx_source_file: "./dataset/0to999999_BlockTransaction.csv"
+    exclude_contract_txs: true
+  broker_module:
+    broker_file_path: "./pkg/broker/broker"
+    broker_num: 50
+network:
+  bandwidth: 0
+  latency: 0
+  latency_jitter_ms: 0
+  spike_start_sec: 0
+  spike_duration_sec: 0
+  spike_latency_ms: 0
+  node_net_constraint_enabled: false
+  node_egress_mbps: 0.0
+  node_one_way_delay_ms: 0
+  rpc_timeout_s: 0
+  common_wire_compress: false
+  communication_mode: "direct"
+  libp2p:
+    bootstrap_key_fp: "./pkg/network/connlibp2p/bootstrap.key"
+    bootstrap_peer: "12D3KooWR6siPMZ2sMFKbgwaJFwQfnKczuPZnxHfyy1dHTzZSAUY"
+    bootstrap_ip: "127.0.0.1"
+    bootstrap_port: 12345

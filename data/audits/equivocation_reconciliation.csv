@@ -1,0 +1,4 @@
+run,injected,intra_shard_completed,relay1_debits,relay2_credits,unique_e2e_committed,unique_e2e_completion_rate,unmatched_relay1_debits,legacy_half_credit_committed,confirm_bftdest_mean_s,cross_shard_dest_inclusion_mean_s,tcl_1s_mean_s
+04_security_A/S4N4_lo_A_equivocate1_r1,20000,4904,15096,13203,18107,0.90535,1893,19053.5,4.6289,4.964,6.8868
+04_security_A/S4N4_lo_A_equivocate1_r2,20000,4904,15096,13203,18107,0.90535,1893,19053.5,4.6844,5.1839,6.7425
+04_security_A/S4N4_lo_A_equivocate1_r3,20000,4904,15096,13203,18107,0.90535,1893,19053.5,4.2153,4.5062,6.1384

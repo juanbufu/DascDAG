@@ -1,0 +1,8 @@
+{
+  "remote_root": "/tmp/dascdag_exp",
+  "hosts": [
+    {"tag": "h0", "ssh": null, "ip": "198.51.100.11", "name": "host-0", "iface": "en0"},
+    {"tag": "h1", "ssh": "host-1", "ip": "198.51.100.12", "name": "host-1", "iface": "en0"},
+    {"tag": "h2", "ssh": "host-2", "ip": "198.51.100.13", "name": "host-2", "iface": "en0"}
+  ]
+}
